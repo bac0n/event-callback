@@ -168,11 +168,11 @@ hook_func(){
 
     case $__e__ in
         */busy)
-            printf '%b%s%b\n' "$C2" "${b^} busy hook activated $((++X[$__e__])) time(s)." "$CR" ;;
+            printf '%(%F %T)T %b%s%b\n' -1 "$C2" "${b^} busy hook activated $((++X[$__e__])) time(s)." "$CR" ;;
         */idle)
-            printf '%b%s%b\n' "$C9" "${b^} idle." "$CR" ;;
+            printf '%(%F %T)T %b%s%b\n' -1 "$C9" "${b^} idle." "$CR" ;;
         */callback)
-            printf '%b%s%b\n' "$C4" "${b^} callback." "$CR" ;;
+            printf '%(%F %T)T %b%s%b\n' -1 "$C4" "${b^} callback." "$CR" ;;
     esac
     return "${EXIT:-0}"
 }
